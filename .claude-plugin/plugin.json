@@ -1,0 +1,13 @@
+{
+  "name": "context-blob",
+  "version": "1.0.0",
+  "description": "Store and reuse project-specific knowledge, templates, and architectural snapshots across Claude Code sessions.",
+  "skills": [
+    "skills/context-save",
+    "skills/context-load",
+    "skills/context-list",
+    "skills/context-delete",
+    "skills/context-search"
+  ],
+  "hooks": "hooks/hooks.json"
+}

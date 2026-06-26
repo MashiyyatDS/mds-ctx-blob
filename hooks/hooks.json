@@ -1,0 +1,9 @@
+{
+  "hooks": [
+    {
+      "type": "UserPromptSubmit",
+      "command": "node \"$HOOK_PLUGIN_DIR/scripts/auto-load-context.js\"",
+      "timeout": 5000
+    }
+  ]
+}

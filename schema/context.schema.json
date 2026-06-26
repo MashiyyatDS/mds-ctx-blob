@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema#",
+  "title": "Context Blob",
+  "description": "Schema for context-blob context files",
+  "type": "object",
+  "required": ["name", "description", "type", "content", "createdAt", "updatedAt"],
+  "properties": {
+    "name": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*[a-z0-9]$",
+      "minLength": 2,
+      "maxLength": 64,
+      "description": "Unique identifier for the context (kebab-case)"
+    },
+    "description": {
+      "type": "string",
+      "maxLength": 256,
+      "description": "Brief description of what this context contains"
+    },
+    "type": {
+      "type": "string",
+      "enum": ["knowledge", "template", "snapshot"],
+      "description": "Type of context: knowledge (conventions/patterns), template (reusable prompts), snapshot (point-in-time architecture)"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "maxLength": 32
+      },
+      "maxItems": 20,
+      "uniqueItems": true,
+      "default": [],
+      "description": "Searchable keywords for this context"
+    },
+    "directory": {
+      "type": "string",
+      "default": "*",
+      "description": "Path pattern for auto-loading. Use '*' to match everywhere, or a relative path like 'src/api' to match when working in that directory."
+    },
+    "content": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The actual context content — instructions, patterns, templates, etc."
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date",
+      "description": "ISO date when the context was created"
+    },
+    "updatedAt": {
+      "type": "string",
+      "format": "date",
+      "description": "ISO date when the context was last updated"
+    }
+  },
+  "additionalProperties": false
+}

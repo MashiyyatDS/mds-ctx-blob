@@ -1,0 +1,27 @@
+{
+  "name": "context-blob",
+  "version": "1.0.0",
+  "description": "Lightweight context management plugin for Claude Code — store and reuse project-specific knowledge, templates, and architectural snapshots across sessions.",
+  "keywords": [
+    "claude-code",
+    "context",
+    "plugin",
+    "knowledge-management",
+    "prompt-templates"
+  ],
+  "license": "MIT",
+  "author": "",
+  "files": [
+    ".claude-plugin/",
+    "skills/",
+    "hooks/",
+    "scripts/",
+    "schema/",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "postinstall": "node scripts/postinstall.js",
+    "preuninstall": "node scripts/preuninstall.js"
+  }
+}
